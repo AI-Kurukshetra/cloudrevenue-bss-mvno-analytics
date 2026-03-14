@@ -3,31 +3,283 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
+  --page-bg: #020817;
+  --panel-bg: rgba(7, 16, 35, 0.78);
+  --panel-border: rgba(56, 189, 248, 0.16);
+  --ink: #e2e8f0;
+  --ink-soft: #94a3b8;
+  --brand-1: #06b6d4;
+  --brand-2: #2563eb;
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+  color: var(--ink);
+  background:
+    radial-gradient(900px 520px at -5% -10%, rgba(34, 211, 238, 0.16), transparent 65%),
+    radial-gradient(900px 520px at 105% -10%, rgba(37, 99, 235, 0.2), transparent 60%),
+    linear-gradient(180deg, #071025 0%, #030a1a 40%, #020817 100%);
+  min-height: 100vh;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+a {
+  color: inherit;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 rgba(6, 182, 212, 0);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(6, 182, 212, 0.22);
+  }
+}
+
+@keyframes floatSquare {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-18px) rotate(8deg);
+    opacity: 0.7;
+  }
+}
+
+@keyframes orbitSquare {
+  0% {
+    transform: rotate(0deg) translateY(0) scale(1);
+  }
+  50% {
+    transform: rotate(7deg) translateY(-18px) scale(1.04);
+  }
+  100% {
+    transform: rotate(0deg) translateY(0) scale(1);
+  }
+}
+
+@keyframes pulseOrb {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.65;
+  }
+}
+
+@keyframes beamSweep {
+  0% {
+    transform: translateX(-8%) rotate(0deg);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translateX(8%) rotate(2deg);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateX(-8%) rotate(0deg);
+    opacity: 0.2;
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-float-square {
+  animation: floatSquare 10s ease-in-out infinite;
+}
+
+.hero-square {
+  position: absolute;
+  border-radius: 1rem;
+  border: 1px solid rgba(103, 232, 249, 0.2);
+  background:
+    linear-gradient(160deg, rgba(14, 116, 144, 0.2), rgba(37, 99, 235, 0.08)),
+    rgba(2, 6, 23, 0.45);
+  box-shadow:
+    0 30px 80px rgba(2, 6, 23, 0.6),
+    0 0 50px rgba(14, 165, 233, 0.2);
+  backdrop-filter: blur(8px);
+  animation: orbitSquare 12s ease-in-out infinite;
+}
+
+.hero-square-xl {
+  width: 260px;
+  height: 260px;
+  animation-delay: 0.1s;
+}
+
+.hero-square-lg {
+  width: 220px;
+  height: 220px;
+  animation-delay: 0.45s;
+}
+
+.hero-square-md {
+  width: 180px;
+  height: 180px;
+  animation-delay: 0.9s;
+}
+
+.highlight-orb {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 9999px;
+  filter: blur(44px);
+  animation: pulseOrb 8s ease-in-out infinite;
+}
+
+.highlight-orb-cyan {
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.35) 0%, rgba(34, 211, 238, 0.06) 50%, transparent 72%);
+}
+
+.highlight-orb-blue {
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.34) 0%, rgba(37, 99, 235, 0.06) 52%, transparent 74%);
+}
+
+.highlight-beam {
+  position: absolute;
+  width: 38%;
+  height: 150%;
+  top: -24%;
+  filter: blur(8px);
+  animation: beamSweep 11s ease-in-out infinite;
+}
+
+.highlight-beam-a {
+  left: 10%;
+  background: linear-gradient(180deg, rgba(34, 211, 238, 0.12), rgba(34, 211, 238, 0));
+}
+
+.highlight-beam-b {
+  right: 8%;
+  animation-delay: 1.8s;
+  background: linear-gradient(180deg, rgba(59, 130, 246, 0.14), rgba(59, 130, 246, 0));
+}
+
+.highlight-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(circle at 50% 40%, rgba(0, 0, 0, 0.5), transparent 74%);
+}
+
+.login-frame {
+  position: relative;
+}
+
+.login-frame::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 1rem;
+  background: linear-gradient(120deg, rgba(34, 211, 238, 0.3), rgba(59, 130, 246, 0.24), rgba(34, 211, 238, 0.16));
+  z-index: -1;
+  filter: blur(10px);
+  opacity: 0.9;
+}
+
+.glass-panel {
+  border: 1px solid var(--panel-border);
+  background: var(--panel-bg);
+  backdrop-filter: blur(14px);
+  border-radius: 1rem;
+  box-shadow:
+    0 18px 50px rgba(2, 8, 23, 0.5),
+    0 1px 0 rgba(255, 255, 255, 0.03) inset;
+}
+
+input,
+select,
+textarea {
+  transition: border-color 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: rgba(6, 182, 212, 0.45) !important;
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.16);
+}
+
+input,
+select,
+textarea {
+  color: #e2e8f0;
+  background-color: rgba(15, 23, 42, 0.8);
+  border-color: rgba(148, 163, 184, 0.25);
+}
+
+table thead th {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+table tbody td {
+  color: #e2e8f0;
+}
+
+.listing-table {
+  min-width: 100%;
+  table-layout: fixed;
+  font-size: 0.875rem;
+}
+
+.listing-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(12px);
+}
+
+.listing-table thead tr {
+  background: rgba(2, 6, 23, 0.96);
+}
+
+.listing-table th {
+  padding: 0.75rem 1rem;
+}
+
+.listing-table td {
+  padding: 0.875rem 1rem;
+}
+
+.listing-table tbody tr {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.listing-table tbody tr.table-empty-row td {
+  color: transparent;
+}
+
+@media (max-width: 640px) {
+  body {
+    background:
+      radial-gradient(500px 300px at -10% -10%, rgba(34, 211, 238, 0.2), transparent 60%),
+      radial-gradient(500px 300px at 110% -10%, rgba(37, 99, 235, 0.25), transparent 60%),
+      linear-gradient(180deg, #071025 0%, #030a1a 45%, #020817 100%);
   }
 }
